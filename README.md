@@ -14,12 +14,6 @@ Demo video of the original version: https://www.youtube.com/watch?v=JtW5GU3VK_I&
 
 ![A meeting with four people, private chat on the left and group chat on the right](screenshots/meeting.png)
 
-| Join | Meeting on a phone | Chat on a phone |
-| --- | --- | --- |
-| ![Join form](screenshots/join.png) | ![Meeting on a phone](screenshots/meeting-mobile.png) | ![Chat on a phone](screenshots/chat-mobile.png) |
-
-The people in the screenshots are drawn test videos used in place of a camera.
-
 ## Features
 
 - Host a meeting, or join one with its ID or invite link
@@ -30,6 +24,23 @@ The people in the screenshots are drawn test videos used in place of a camera.
 - Group chat, and private chat with one participant with an unread count
 - Click a video to enlarge it
 - Automatic rejoin after a short network drop
+
+## Screenshots
+
+| Home | Join |
+| --- | --- |
+| ![Home page](screenshots/home.png) | ![Join form](screenshots/join.png) |
+
+| Meeting on a phone | Group chat | Private chat |
+| --- | --- | --- |
+| ![Meeting on a phone](screenshots/meeting-mobile.png) | ![Group chat on a phone](screenshots/chat-mobile.png) | ![Private chat on a phone](screenshots/private-chat-mobile.png) |
+
+The people in the screenshots are drawn test videos used in place of a camera.
+
+## Tech stack
+
+React 19, Redux Toolkit, React Router and plain CSS, built with Vite. simple-peer handles WebRTC in the browser. The
+server is Node.js with Express 5 and Socket.IO; Twilio's TURN relay is optional.
 
 ## How it works
 
@@ -67,32 +78,36 @@ frontend/
 
 ## Run it locally
 
-You need Node.js 20.19 or newer.
+You need Git, Node.js 20.19 or newer (check with `node --version`) and a current browser. No account, key or database
+is needed, so there is nothing to seed and no login.
 
-```bash
-git clone https://github.com/Harshitr2001/Voomify.git
-cd Voomify
-```
+1. Get the code
 
-Terminal 1, the server on http://localhost:4141:
+   ```bash
+   git clone https://github.com/Harshitr2001/Voomify.git
+   cd Voomify
+   ```
 
-```bash
-cd backend
-cp .env.example .env
-npm install
-npm run dev
-```
+2. Start the server on http://localhost:4141
 
-Terminal 2, the web app on http://localhost:4142:
+   ```bash
+   cd backend
+   cp .env.example .env
+   npm install
+   npm run dev
+   ```
 
-```bash
-cd frontend
-cp .env.example .env
-npm install
-npm run dev
-```
+3. In a second terminal, from the `Voomify` folder, start the web app
 
-Open http://localhost:4142, host a meeting, then open the invite link in a second browser window.
+   ```bash
+   cd frontend
+   cp .env.example .env
+   npm install
+   npm run dev
+   ```
+
+4. Open http://localhost:4142, choose **Host a meeting** and allow the camera and microphone. Use **Copy link** and open
+   the link in a second browser window to join your own meeting.
 
 Browsers allow camera access only on `localhost` or HTTPS. To test from another device, serve both parts over HTTPS
 and set `CLIENT_ORIGIN` and `VITE_SERVER_URL` to those addresses.
