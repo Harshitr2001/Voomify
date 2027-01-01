@@ -1,10 +1,7 @@
-import { combineReducers,configureStore,legacy_createStore  } from "@reduxjs/toolkit";
-import reducer from "./reducer";
+import { configureStore } from "@reduxjs/toolkit";
+import chatReducer from "./chatSlice";
+import meetingReducer from "./meetingSlice";
 
 export const store = configureStore({
-  reducer: reducer,
+  reducer: { meeting: meetingReducer, chat: chatReducer },
 });
-
-// const store = legacy_createStore(rootReducer);
-
-export default store;
